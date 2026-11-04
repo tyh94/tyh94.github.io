@@ -34,7 +34,7 @@ Consequences when editing content:
 Keys are dot-namespaced by app and page: `nav.*`, `hero.*`, `about.*` (home page); `sc.*` = SourdoughCooker; `ffd.*` = Family Food Diary. Within an app, sub-namespaces mirror the page: `sc.page.*` (landing), `sc.support.*`, `sc.privacy.*`, `sc.tos.*`. Follow this scheme when adding a new app or page.
 
 ### App Store badge locale
-`applyTranslations()` special-cases `#appstore-badge`, swapping its `src` to the `ru-ru` or `en-us` Apple badge endpoint by language. Give a badge `id="appstore-badge"` to get automatic localization.
+`applyTranslations()` special-cases `.appstore-badge`, swapping its `src` to the `ru-ru` or `en-us` Apple badge endpoint by language. Give a badge `class="appstore-badge"` to get automatic localization.
 
 ### Page layout & paths
 - `index.html` — home (bio, apps grid, contact). Uses **relative** asset paths (`assets/...`).

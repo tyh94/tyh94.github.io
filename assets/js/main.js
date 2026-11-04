@@ -23,10 +23,9 @@ function applyTranslations(lang) {
   });
 
   // App Store badge locale
-  const badge = document.getElementById("appstore-badge");
-  if (badge) {
+  document.querySelectorAll(".appstore-badge").forEach(badge => {
     badge.src = `https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/${lang === "ru" ? "ru-ru" : "en-us"}`;
-  }
+  });
 }
 
 
