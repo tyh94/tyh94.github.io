@@ -1,0 +1,121 @@
+{%- comment -%} Текст на языке страницы (page.lang, по умолчанию английский) прямо в HTML: его видят роботы без JS, main.js переключает язык для людей. {%- endcomment -%}
+{%- assign lang = page.lang | default: "en" -%}
+{%- assign t = site.data.translations[lang] -%}
+<!DOCTYPE html>
+<html lang="{{ lang }}"{% if page.lang %} data-lang="{{ page.lang }}"{% endif %}>
+<head>
+{%- include head.html title_key="cd.page.title" desc_key="cd.desc" image="/assets/car-diary-icon.png" %}
+</head>
+<body>
+  <nav>
+    <span class="nav-logo" data-i18n="cd.name">{{ t["cd.name"] }}</span>
+    <div class="nav-right">
+      <a href="/" class="back-link" data-i18n="nav.home">{{ t["nav.home"] }}</a>
+      <div class="lang-toggle">
+        <button id="btn-ru" class="active" onclick="setLang('ru')">RU</button>
+        <button id="btn-en" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="app-page">
+
+    <section class="app-hero">
+      <img src="/assets/car-diary-icon.png"
+           alt="CarDiary"
+           class="app-hero-icon">
+
+      <h1 class="app-hero-title" data-i18n="cd.name">{{ t["cd.name"] }}</h1>
+
+      <p class="app-hero-sub" data-i18n="cd.page.sub">{{ t["cd.page.sub"] }}</p>
+
+      <span class="soon-badge" data-i18n="cd.soon">{{ t["cd.soon"] }}</span>
+    </section>
+
+    <section class="app-section">
+      <h2 data-i18n="cd.page.about.h">{{ t["cd.page.about.h"] }}</h2>
+
+      <div class="app-card">
+
+        <p data-i18n="cd.page.about.p">{{ t["cd.page.about.p"] }}</p>
+
+        <ul class="feature-list">
+          <li data-i18n="cd.page.f1">{{ t["cd.page.f1"] }}</li>
+
+          <li data-i18n="cd.page.f2">{{ t["cd.page.f2"] }}</li>
+
+          <li data-i18n="cd.page.f3">{{ t["cd.page.f3"] }}</li>
+
+          <li data-i18n="cd.page.f4">{{ t["cd.page.f4"] }}</li>
+
+          <li data-i18n="cd.page.f5">{{ t["cd.page.f5"] }}</li>
+        </ul>
+
+      </div>
+    </section>
+
+    <section class="app-section">
+      <h2 data-i18n="cd.page.privacy.h">{{ t["cd.page.privacy.h"] }}</h2>
+
+      <div class="app-card">
+        <p data-i18n="cd.page.privacy.p">{{ t["cd.page.privacy.p"] }}</p>
+      </div>
+    </section>
+
+    <section class="app-section">
+      <h2 data-i18n="cd.page.links.h">{{ t["cd.page.links.h"] }}</h2>
+
+      <div class="app-links">
+
+        <a href="support/" class="app-link-item">
+          <span class="app-link-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/>
+            </svg>
+          </span>
+          <span data-i18n="cd.page.support">{{ t["cd.page.support"] }}</span>
+          <svg class="app-link-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+
+        <a href="privacy/" class="app-link-item">
+          <span class="app-link-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            </svg>
+          </span>
+          <span data-i18n="cd.page.privacy">{{ t["cd.page.privacy"] }}</span>
+          <svg class="app-link-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+
+        <a href="terms/" class="app-link-item">
+          <span class="app-link-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+              <polyline points="10 9 9 9 8 9"/>
+            </svg>
+          </span>
+          <span data-i18n="cd.page.terms">{{ t["cd.page.terms"] }}</span>
+          <svg class="app-link-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+
+      </div>
+    </section>
+
+  </div>
+
+  <footer>
+    <p data-i18n="footer.copy">{{ t["footer.copy"] }}</p>
+  </footer>
+
+</body>
+</html>

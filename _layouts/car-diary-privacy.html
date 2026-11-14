@@ -1,0 +1,56 @@
+{%- comment -%} Текст на языке страницы (page.lang, по умолчанию английский) прямо в HTML: его видят роботы без JS, main.js переключает язык для людей. {%- endcomment -%}
+{%- assign lang = page.lang | default: "en" -%}
+{%- assign t = site.data.translations[lang] -%}
+<!DOCTYPE html>
+<html lang="{{ lang }}"{% if page.lang %} data-lang="{{ page.lang }}"{% endif %}>
+<head>
+{%- include head.html title_key="cd.privacy.page.title" desc_key="cd.desc" image="/assets/car-diary-icon.png" %}
+</head>
+<body>
+  <nav>
+    <span class="nav-logo" data-i18n="cd.name">{{ t["cd.name"] }}</span>
+    <div class="nav-right">
+      <a href="../" class="back-link" data-i18n="cd.privacy.back">{{ t["cd.privacy.back"] }}</a>
+      <div class="lang-toggle">
+        <button id="btn-ru" class="active" onclick="setLang('ru')">RU</button>
+        <button id="btn-en" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <p class="page-label" data-i18n="cd.privacy.label">{{ t["cd.privacy.label"] }}</p>
+    <h1 data-i18n="cd.privacy.title">{{ t["cd.privacy.title"] }}</h1>
+    <p class="updated" data-i18n="cd.privacy.updated">{{ t["cd.privacy.updated"] }}</p>
+
+    <h2 data-i18n="cd.privacy.h1">{{ t["cd.privacy.h1"] }}</h2>
+    <p data-i18n="cd.privacy.p1">{{ t["cd.privacy.p1"] }}</p>
+
+    <h2 data-i18n="cd.privacy.h2">{{ t["cd.privacy.h2"] }}</h2>
+    <p data-i18n="cd.privacy.p2">{{ t["cd.privacy.p2"] }}</p>
+
+    <h2 data-i18n="cd.privacy.h3">{{ t["cd.privacy.h3"] }}</h2>
+    <p data-i18n="cd.privacy.p3">{{ t["cd.privacy.p3"] }}</p>
+
+    <h2 data-i18n="cd.privacy.h4">{{ t["cd.privacy.h4"] }}</h2>
+    <p data-i18n="cd.privacy.p4">{{ t["cd.privacy.p4"] }}</p>
+
+    <h2 data-i18n="cd.privacy.h5">{{ t["cd.privacy.h5"] }}</h2>
+    <p data-i18n="cd.privacy.p5">{{ t["cd.privacy.p5"] }}</p>
+
+    <h2 data-i18n="cd.privacy.h6">{{ t["cd.privacy.h6"] }}</h2>
+    <p data-i18n="cd.privacy.p6">{{ t["cd.privacy.p6"] }}</p>
+
+    <h2 data-i18n="cd.privacy.h7">{{ t["cd.privacy.h7"] }}</h2>
+    <p data-i18n="cd.privacy.p7">{{ t["cd.privacy.p7"] }}</p>
+
+    <h2 data-i18n="cd.privacy.h8">{{ t["cd.privacy.h8"] }}</h2>
+    <p data-i18n="cd.privacy.p8">{{ t["cd.privacy.p8"] }}</p>
+    <p><a href="mailto:tyh94@icloud.com">tyh94@icloud.com</a></p>
+  </main>
+
+  <footer>
+    <p data-i18n="footer.copy">{{ t["footer.copy"] }}</p>
+  </footer>
+</body>
+</html>

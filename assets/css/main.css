@@ -577,3 +577,10 @@ main a:hover { text-decoration: underline; }
     .back-link { font-size: 0; letter-spacing: 0; }
     .back-link::before { content: "←"; font-size: 1.1rem; }
 }
+
+/* Плашка «Скоро» вместо кнопок магазинов у ещё не вышедших приложений */
+.soon-badge {
+    display: inline-block; padding: 0.55rem 1.1rem; border-radius: 999px;
+    border: 1px solid var(--accent); color: var(--accent);
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+}

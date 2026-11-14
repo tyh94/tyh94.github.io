@@ -1,0 +1,62 @@
+{%- comment -%} Текст на языке страницы (page.lang, по умолчанию английский) прямо в HTML: его видят роботы без JS, main.js переключает язык для людей. {%- endcomment -%}
+{%- assign lang = page.lang | default: "en" -%}
+{%- assign t = site.data.translations[lang] -%}
+<!DOCTYPE html>
+<html lang="{{ lang }}"{% if page.lang %} data-lang="{{ page.lang }}"{% endif %}>
+<head>
+{%- include head.html title_key="cd.terms.title" desc_key="cd.desc" image="/assets/car-diary-icon.png" %}
+</head>
+<body>
+  <nav>
+ <span class="nav-logo" data-i18n="cd.name">{{ t["cd.name"] }}</span>
+    <div class="nav-right">
+      <a href="../" class="back-link" data-i18n="cd.tos.back">{{ t["cd.tos.back"] }}</a>
+      <div class="lang-toggle">
+        <button id="btn-ru" class="active" onclick="setLang('ru')">RU</button>
+        <button id="btn-en" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="app-page">
+    <section class="app-hero">
+      <h1 class="app-hero-title" data-i18n="cd.tos.title">{{ t["cd.tos.title"] }}</h1>
+      <p class="app-hero-sub" data-i18n="cd.tos.updated">{{ t["cd.tos.updated"] }}</p>
+    </section>
+
+    <section class="app-section">
+      <div class="app-card">
+
+        <h2 data-i18n="cd.tos.s1.h">{{ t["cd.tos.s1.h"] }}</h2>
+        <p data-i18n="cd.tos.s1.p">{{ t["cd.tos.s1.p"] }}</p>
+
+        <h2 data-i18n="cd.tos.s2.h">{{ t["cd.tos.s2.h"] }}</h2>
+        <p data-i18n="cd.tos.s2.p">{{ t["cd.tos.s2.p"] }}</p>
+
+        <h2 data-i18n="cd.tos.s3.h">{{ t["cd.tos.s3.h"] }}</h2>
+        <p data-i18n="cd.tos.s3.p">{{ t["cd.tos.s3.p"] }}</p>
+
+        <h2 data-i18n="cd.tos.s4.h">{{ t["cd.tos.s4.h"] }}</h2>
+        <p data-i18n="cd.tos.s4.p">{{ t["cd.tos.s4.p"] }}</p>
+
+        <h2 data-i18n="cd.tos.s5.h">{{ t["cd.tos.s5.h"] }}</h2>
+        <p data-i18n="cd.tos.s5.p">{{ t["cd.tos.s5.p"] }}</p>
+
+        <h2 data-i18n="cd.tos.s6.h">{{ t["cd.tos.s6.h"] }}</h2>
+        <p data-i18n="cd.tos.s6.p">{{ t["cd.tos.s6.p"] }}</p>
+
+        <h2 data-i18n="cd.tos.s7.h">{{ t["cd.tos.s7.h"] }}</h2>
+        <p data-i18n="cd.tos.s7.p">{{ t["cd.tos.s7.p"] }}</p>
+
+        <h2 data-i18n="cd.tos.s8.h">{{ t["cd.tos.s8.h"] }}</h2>
+        <p data-i18n="cd.tos.s8.p">{{ t["cd.tos.s8.p"] }}</p>
+
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p data-i18n="footer.copy">{{ t["footer.copy"] }}</p>
+  </footer>
+</body>
+</html>
