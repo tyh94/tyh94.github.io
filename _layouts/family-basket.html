@@ -1,0 +1,58 @@
+{%- comment -%} Текст на языке страницы (page.lang, по умолчанию английский) прямо в HTML: его видят роботы без JS, main.js переключает язык для людей. {%- endcomment -%}
+{%- assign lang = page.lang | default: "en" -%}
+{%- assign t = site.data.translations[lang] -%}
+<!DOCTYPE html>
+<html lang="{{ lang }}"{% if page.lang %} data-lang="{{ page.lang }}"{% endif %}>
+{%- assign title_key = "fb." | append: page.section -%}
+{%- assign body_key = title_key | append: ".body" -%}
+{%- assign extra_key = title_key | append: ".extra" -%}
+<head>
+{%- include head.html title_key=title_key desc_key="fb.desc" image="/assets/family-basket-icon.png" %}
+</head>
+<body>
+  <nav>
+    <span class="nav-logo" data-i18n="fb.name">{{ t["fb.name"] }}</span>
+    <div class="nav-right">
+      <a href="/" class="back-link" data-i18n="nav.home">{{ t["nav.home"] }}</a>
+      <div class="lang-toggle">
+        <button id="btn-ru" class="active" onclick="setLang('ru')">RU</button>
+        <button id="btn-en" onclick="setLang('en')">EN</button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="app-page">
+
+    <section class="app-hero">
+      <img src="/assets/family-basket-icon.png"
+           alt="Family Basket"
+           class="app-hero-icon">
+
+      <h1 class="app-hero-title" data-i18n="{{ title_key }}">{{ t[title_key] }}</h1>
+      {% if page.section == "index" %}
+        <p class="app-hero-sub" data-i18n="fb.desc">{{ t["fb.desc"] }}</p>
+        <p class="app-cat" data-i18n="fb.beta">{{ t["fb.beta"] }}</p>
+      {% endif %}
+    </section>
+    <section class="app-section" style="line-height: 1.7">
+      <p data-i18n="{{ body_key }}">{{ t[body_key] }}</p>
+      <p style="margin-top: 1em" data-i18n="{{ extra_key }}">{{ t[extra_key] }}</p>
+      {% if page.section != "index" %}
+        <a class="app-link-item" href="mailto:tyh94@icloud.com?subject=Family%20Basket">tyh94@icloud.com</a>
+      {% endif %}
+    </section>
+    <div class="app-links">
+      {% assign sections = "index,support,privacy,terms" | split: "," %}
+      {% for section in sections %}
+        {% unless section == page.section %}
+          {% assign key = "fb." | append: section %}
+          <a class="app-link-item" href="{% if page.section != 'index' %}../{% endif %}{% if section != 'index' %}{{ section }}/{% endif %}" data-i18n="{{ key }}">{{ t[key] }}</a>
+        {% endunless %}
+      {% endfor %}
+    </div>
+  </div>
+  <footer>
+    <p data-i18n="footer.copy">{{ t["footer.copy"] }}</p>
+  </footer>
+</body>
+</html>
